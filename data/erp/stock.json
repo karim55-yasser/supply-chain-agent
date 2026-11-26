@@ -1,0 +1,10 @@
+[
+  {"product_id": 1, "location": "WH/Stock", "quantity": 1200, "reserved_quantity": 300},
+  {"product_id": 2, "location": "WH/Stock", "quantity": 85, "reserved_quantity": 20},
+  {"product_id": 3, "location": "WH/Stock", "quantity": 14, "reserved_quantity": 4},
+  {"product_id": 4, "location": "WH/Stock", "quantity": 40, "reserved_quantity": 10},
+  {"product_id": 5, "location": "WH/Stock", "quantity": 3, "reserved_quantity": 2},
+  {"product_id": 6, "location": "WH/Stock", "quantity": 22, "reserved_quantity": 5},
+  {"product_id": 7, "location": "WH/Stock", "quantity": 150, "reserved_quantity": 0},
+  {"product_id": 8, "location": "WH/Stock", "quantity": 600, "reserved_quantity": 100}
+]

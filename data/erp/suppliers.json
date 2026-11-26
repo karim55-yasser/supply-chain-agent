@@ -1,0 +1,8 @@
+[
+  {"id": 101, "name": "Delta Steel Works", "country": "Egypt", "email": "sales@deltasteel.example.com", "supplier_rank": 12, "payment_term": "Net 30"},
+  {"id": 102, "name": "Nile Metals Trading", "country": "Egypt", "email": "orders@nilemetals.example.com", "supplier_rank": 7, "payment_term": "Net 15"},
+  {"id": 103, "name": "EuroMotion GmbH", "country": "Germany", "email": "export@euromotion.example.com", "supplier_rank": 5, "payment_term": "Net 45"},
+  {"id": 104, "name": "Shenzhen Bearings Co.", "country": "China", "email": "sales@szbearings.example.com", "supplier_rank": 9, "payment_term": "Net 30"},
+  {"id": 105, "name": "HydroTech Supplies", "country": "Turkey", "email": "info@hydrotech.example.com", "supplier_rank": 3, "payment_term": "Net 30"},
+  {"id": 106, "name": "Cairo Packaging House", "country": "Egypt", "email": "sales@cairopack.example.com", "supplier_rank": 15, "payment_term": "Net 15"}
+]

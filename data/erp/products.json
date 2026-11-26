@@ -1,0 +1,10 @@
+[
+  {"id": 1, "default_code": "P-1001", "name": "Steel Sheet 2mm", "category": "Raw Material", "uom": "kg", "standard_price": 1.8},
+  {"id": 2, "default_code": "P-1002", "name": "Aluminum Rod 20mm", "category": "Raw Material", "uom": "m", "standard_price": 4.5},
+  {"id": 3, "default_code": "P-1003", "name": "Electric Motor 750W", "category": "Component", "uom": "unit", "standard_price": 85.0},
+  {"id": 4, "default_code": "P-1004", "name": "Ball Bearing 6204", "category": "Component", "uom": "unit", "standard_price": 3.2},
+  {"id": 5, "default_code": "P-1005", "name": "Hydraulic Pump HP-30", "category": "Component", "uom": "unit", "standard_price": 210.0},
+  {"id": 6, "default_code": "P-1006", "name": "Industrial Paint Grey 20L", "category": "Consumable", "uom": "bucket", "standard_price": 55.0},
+  {"id": 7, "default_code": "P-1007", "name": "Safety Gloves", "category": "Consumable", "uom": "pair", "standard_price": 2.5},
+  {"id": 8, "default_code": "P-1008", "name": "Cardboard Box 40x40", "category": "Packaging", "uom": "unit", "standard_price": 0.6}
+]
