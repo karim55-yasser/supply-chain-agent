@@ -1,0 +1,16 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets (never commit)
+.env
+
+# Tools cache
+.pytest_cache/
+.DS_Store
+
+# Local vector DB data
+qdrant_storage/
