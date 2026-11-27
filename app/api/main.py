@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
 
 app = FastAPI(title="Mock ERP API")
 
@@ -12,6 +13,21 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "erp"
 def load_json(filename: str):
     with open(DATA_DIR / filename, encoding="utf-8") as f:
         return json.load(f)
+
+
+def save_json(filename: str, data):
+    with open(DATA_DIR / filename, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+
+
+class OrderLineIn(BaseModel):
+    product_id: int
+    quantity: float = Field(gt=0)
+
+
+class PurchaseOrderIn(BaseModel):
+    partner_id: int
+    lines: list[OrderLineIn] = Field(min_length=1)
 
 
 @app.get("/health")
@@ -90,3 +106,110 @@ def get_product_suppliers(product_id: int):
     offers.sort(key=lambda o: o["price"])
 
     return {"product_id": product_id, "name": product["name"], "offers": offers}
+
+@app.post("/purchase_orders", status_code=201)
+def create_purchase_order(order: PurchaseOrderIn):
+    # 1) the supplier must exist
+    supplier = None
+    for s in load_json("suppliers.json"):
+        if s["id"] == order.partner_id:
+            supplier = s
+
+    if supplier is None:
+        raise HTTPException(status_code=404, detail="Supplier not found")
+
+    products = {}
+    for p in load_json("products.json"):
+        products[p["id"]] = p
+
+    prices = load_json("supplier_prices.json")
+
+    lines = []
+    total = 0
+    for line in order.lines:
+        # 2) the product must exist
+        if line.product_id not in products:
+            raise HTTPException(
+                status_code=404, detail=f"Product {line.product_id} not found"
+            )
+
+        # 3) this supplier must sell this product
+        offer = None
+        for row in prices:
+            if (
+                row["product_id"] == line.product_id
+                and row["partner_id"] == order.partner_id
+            ):
+                offer = row
+
+        if offer is None:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Supplier {order.partner_id} does not sell product {line.product_id}",
+            )
+
+        # 4) respect the supplier's minimum quantity
+        if line.quantity < offer["min_qty"]:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Minimum quantity for product {line.product_id} is {offer['min_qty']}",
+            )
+
+        # price comes from the system, never from the caller
+        subtotal = line.quantity * offer["price"]
+        total += subtotal
+        lines.append(
+            {
+                "product_id": line.product_id,
+                "quantity": line.quantity,
+                "price_unit": offer["price"],
+                "subtotal": round(subtotal, 2),
+            }
+        )
+
+    # build the draft order and save it
+    orders = load_json("purchase_orders.json")
+    new_order = {
+        "id": len(orders) + 1,
+        "name": f"PO{len(orders) + 1:05d}",
+        "partner_id": order.partner_id,
+        "state": "draft",
+        "order_lines": lines,
+        "amount_total": round(total, 2),
+    }
+    orders.append(new_order)
+    save_json("purchase_orders.json", orders)
+
+    return new_order
+
+@app.get("/purchase_orders")
+def list_purchase_orders():
+    return load_json("purchase_orders.json")
+
+
+@app.get("/purchase_orders/{order_id}")
+def get_purchase_order(order_id: int):
+    for o in load_json("purchase_orders.json"):
+        if o["id"] == order_id:
+            return o
+
+    raise HTTPException(status_code=404, detail="Purchase order not found")
+
+@app.post("/purchase_orders/{order_id}/confirm")
+def confirm_purchase_order(order_id: int):
+    orders = load_json("purchase_orders.json")
+
+    for o in orders:
+        if o["id"] == order_id:
+            # only a draft can be confirmed
+            if o["state"] != "draft":
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Only draft orders can be confirmed (current state: {o['state']})",
+                )
+
+            o["state"] = "confirmed"
+            save_json("purchase_orders.json", orders)
+            return o
+
+    raise HTTPException(status_code=404, detail="Purchase order not found")
