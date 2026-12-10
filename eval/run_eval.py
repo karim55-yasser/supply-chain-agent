@@ -4,8 +4,8 @@ import sys
 import time
 import uuid
 from pathlib import Path
-
 from app.agent.graph import build_graph
+from app.agent.tracing import flush, get_callbacks
 
 EVAL_DIR = Path(__file__).resolve().parent
 questions_file = Path(sys.argv[1]) if len(sys.argv) > 1 else EVAL_DIR / "questions.json"
@@ -16,7 +16,11 @@ graph = build_graph("viewer")
 
 results = []
 for q in questions:
-    config = {"configurable": {"thread_id": str(uuid.uuid4())}, "recursion_limit": 15}
+    config = {
+        "configurable": {"thread_id": str(uuid.uuid4())},
+        "recursion_limit": 15,
+        "callbacks": get_callbacks(),
+    }
     start = time.time()
     try:
         out = graph.invoke({"messages": [("user", q["question"])]}, config=config)
@@ -66,3 +70,4 @@ passed_count = sum(r["passed"] for r in results)
 print(f"\nPASSED {passed_count}/{total} ({100 * passed_count / total:.0f}%)")
 print("Average seconds per question:", round(sum(r["seconds"] for r in results) / total, 1))
 print("Failed:", [r["id"] for r in results if not r["passed"]])
+flush()

@@ -7,3 +7,6 @@ pytest
 httpx
 qdrant-client
 sentence-transformers
+langgraph
+langchain-openai
+langfuse

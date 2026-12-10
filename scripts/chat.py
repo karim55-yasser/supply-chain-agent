@@ -5,6 +5,7 @@ import uuid
 from langgraph.types import Command
 
 from app.agent.graph import build_graph
+from app.agent.tracing import flush, get_callbacks
 
 parser = argparse.ArgumentParser()
 parser.add_argument("question", nargs="+")
@@ -14,7 +15,11 @@ args = parser.parse_args()
 
 try:
     graph = build_graph(args.role)
-    config = {"configurable": {"thread_id": str(uuid.uuid4())}, "recursion_limit": 15}
+    config = {
+        "configurable": {"thread_id": str(uuid.uuid4())},
+        "recursion_limit": 15,
+        "callbacks": get_callbacks(),
+    }
     result = graph.invoke({"messages": [("user", " ".join(args.question))]}, config=config)
 
     # the agent paused: ask the human, then resume with the decision and the approver role
@@ -27,6 +32,7 @@ try:
         decision = {"approved": answer == "y", "role": args.approver}
         result = graph.invoke(Command(resume=decision), config=config)
 except Exception as e:
+    flush()
     if "Recursion" in type(e).__name__:
         print("The assistant took too many steps and was stopped.")
     else:
@@ -40,3 +46,4 @@ for message in result["messages"]:
         print("TOOL RESULT:", str(message.content)[:150])
 
 print("ANSWER:", result["messages"][-1].content)
+flush()
