@@ -49,3 +49,11 @@ def test_suppliers_are_sorted_cheapest_first():
 def test_suppliers_of_unknown_product_returns_404():
     response = client.get("/products/99/suppliers")
     assert response.status_code == 404
+
+def test_list_stock_returns_all_products():
+    response = client.get("/stock")
+    assert response.status_code == 200
+    items = response.json()
+    assert len(items) == 8
+    pump = [i for i in items if i["product_id"] == 5][0]
+    assert pump["available_quantity"] == 1

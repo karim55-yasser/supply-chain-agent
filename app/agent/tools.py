@@ -1,10 +1,9 @@
 import time
+
 import httpx
 from langgraph.types import interrupt
 
 API_URL = "http://127.0.0.1:8000"
-
-
 RETRY_STATUS = {502, 503, 504}
 
 
@@ -41,6 +40,11 @@ def list_products():
     return call_api("GET", "/products")
 
 
+def list_stock():
+    """Get on-hand, reserved and available quantity of ALL products in one call."""
+    return call_api("GET", "/stock")
+
+
 def check_stock(product_id: int):
     """Get on-hand, reserved and available quantity of one product."""
     return call_api("GET", f"/products/{product_id}/stock")
@@ -74,6 +78,7 @@ def search_policies(question: str):
         build_index()
 
     return {"ok": True, "data": rag_search(question)}
+
 
 APPROVAL_LIMITS = [
     (500, "buyer"),

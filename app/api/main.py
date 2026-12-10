@@ -186,6 +186,31 @@ def create_purchase_order(order: PurchaseOrderIn):
 def list_purchase_orders():
     return load_json("purchase_orders.json")
 
+@app.get("/stock")
+def list_stock():
+    products = load_json("products.json")
+    records = load_json("stock.json")
+
+    result = []
+    for p in products:
+        on_hand = 0
+        reserved = 0
+        for s in records:
+            if s["product_id"] == p["id"]:
+                on_hand += s["quantity"]
+                reserved += s["reserved_quantity"]
+        result.append(
+            {
+                "product_id": p["id"],
+                "default_code": p["default_code"],
+                "name": p["name"],
+                "uom": p["uom"],
+                "quantity": on_hand,
+                "reserved_quantity": reserved,
+                "available_quantity": on_hand - reserved,
+            }
+        )
+    return result
 
 @app.get("/purchase_orders/{order_id}")
 def get_purchase_order(order_id: int):

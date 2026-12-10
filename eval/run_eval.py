@@ -1,5 +1,6 @@
 import json
 import re
+import sys
 import time
 import uuid
 from pathlib import Path
@@ -7,7 +8,8 @@ from pathlib import Path
 from app.agent.graph import build_graph
 
 EVAL_DIR = Path(__file__).resolve().parent
-questions = json.loads((EVAL_DIR / "questions.json").read_text(encoding="utf-8"))
+questions_file = Path(sys.argv[1]) if len(sys.argv) > 1 else EVAL_DIR / "questions.json"
+questions = json.loads(questions_file.read_text(encoding="utf-8"))
 
 # read-only role: the evaluation can never change data
 graph = build_graph("viewer")
@@ -56,9 +58,8 @@ for q in questions:
     )
     time.sleep(4)
 
-(EVAL_DIR / "results.json").write_text(
-    json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8"
-)
+out_file = EVAL_DIR / f"results_{questions_file.stem}.json"
+out_file.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
 
 total = len(results)
 passed_count = sum(r["passed"] for r in results)

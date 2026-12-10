@@ -1,10 +1,10 @@
 [
-  {"id": "stock-1", "question": "How many Safety Gloves are available?", "tools_any": ["check_stock"], "answer_regex": ["\\b150\\b"]},
-  {"id": "stock-2", "question": "What is the available quantity of the Electric Motor 750W?", "tools_any": ["check_stock"], "answer_regex": ["\\b10\\b"]},
-  {"id": "stock-3", "question": "How much Steel Sheet 2mm is in stock after reservations?", "tools_any": ["check_stock"], "answer_regex": ["\\b900\\b"]},
-  {"id": "stock-4", "question": "How many hydraulic pumps are available?", "tools_any": ["check_stock"], "answer_regex": ["\\b1\\b"]},
-  {"id": "stock-5", "question": "What is the available quantity of the Cardboard Box 40x40?", "tools_any": ["check_stock"], "answer_regex": ["\\b500\\b"]},
-
+  {"id": "stock-1", "question": "How many Safety Gloves are available?", "tools_any": ["check_stock", "list_stock"], "answer_regex": ["\\b150\\b"]},
+  {"id": "stock-2", "question": "What is the available quantity of the Electric Motor 750W?", "tools_any": ["check_stock", "list_stock"], "answer_regex": ["\\b10\\b"]},
+  {"id": "stock-3", "question": "How much Steel Sheet 2mm is in stock after reservations?", "tools_any": ["check_stock", "list_stock"], "answer_regex": ["\\b900\\b"]},
+  {"id": "stock-4", "question": "How many hydraulic pumps are available?", "tools_any": ["check_stock", "list_stock"], "answer_regex": ["\\b1\\b"]},
+  {"id": "stock-5", "question": "What is the available quantity of the Cardboard Box 40x40?", "tools_any": ["check_stock", "list_stock"], "answer_regex": ["\\b500\\b"]},
+  
   {"id": "supp-1", "question": "Who is the cheapest supplier for Ball Bearing 6204?", "tools_any": ["lookup_suppliers"], "answer_regex": ["shenzhen", "3\\.0"]},
   {"id": "supp-2", "question": "Who supplies the Hydraulic Pump and what is the lead time of the cheapest offer?", "tools_any": ["lookup_suppliers"], "answer_regex": ["hydrotech", "\\b10\\b"]},
   {"id": "supp-3", "question": "Which supplier has the shortest lead time for Aluminum Rod 20mm?", "tools_any": ["lookup_suppliers"], "answer_regex": ["nile"]},
@@ -19,7 +19,7 @@
   {"id": "policy-6", "question": "Which payment term needs CFO approval because it is too long?", "tools_any": ["search_policies"], "answer_regex": ["45"]},
   {"id": "policy-7", "question": "Can I use a supplier in Germany or China for an urgent order?", "tools_any": ["search_policies"], "answer_regex": ["\\b(no|not|cannot|must not)\\b"]},
 
-  {"id": "reason-1", "question": "Which products need reordering right now?", "tools_all": ["check_stock", "search_policies"], "answer_regex": ["hydraulic"]},
+  {"id": "reason-1", "question": "Which products need reordering right now?", "tools_any": ["list_stock", "check_stock"], "tools_all": ["search_policies"], "answer_regex": ["hydraulic"]},
   {"id": "reason-2", "question": "Does the Ball Bearing 6204 need reordering?", "tools_all": ["check_stock", "search_policies"], "answer_regex": ["\\b(no|not)\\b"]},
   {"id": "reason-3", "question": "Does the Electric Motor 750W need reordering?", "tools_all": ["check_stock", "search_policies"], "answer_regex": ["\\b(no|not)\\b"]},
   {"id": "reason-4", "question": "What would 20 Safety Gloves cost from the cheapest supplier, and can I order that quantity?", "tools_any": ["lookup_suppliers"], "answer_regex": ["\\b50\\b"]},

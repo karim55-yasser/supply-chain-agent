@@ -8,18 +8,18 @@
     "answer_regex": [
       "\\b150\\b"
     ],
-    "answer": "There are **150 pairs** of Safety Gloves available.",
+    "answer": "The available quantity of **Safety Gloves** (product id 7) is **150 pairs**.",
     "tools_called": [
       "list_products",
-      "check_stock"
+      "list_stock"
     ],
     "checks": {
-      "tools_any": true,
+      "tools_any": false,
       "answer_0": true
     },
     "error": null,
-    "seconds": 1.6,
-    "passed": true
+    "seconds": 1.8,
+    "passed": false
   },
   {
     "id": "stock-2",
@@ -52,7 +52,50 @@
     "answer_regex": [
       "\\b900\\b"
     ],
-    "answer": "The available stock of **Steel Sheet 2mm** after reservations is **900 kg**. (On‑hand 1200 kg, reserved 300 kg, available 900 kg.)",
+    "answer": "The available quantity of **Steel Sheet 2mm** (product id 1) after reservations is **900 kg**.",
+    "tools_called": [
+      "list_products",
+      "list_stock"
+    ],
+    "checks": {
+      "tools_any": false,
+      "answer_0": true
+    },
+    "error": null,
+    "seconds": 1.6,
+    "passed": false
+  },
+  {
+    "id": "stock-4",
+    "question": "How many hydraulic pumps are available?",
+    "tools_any": [
+      "check_stock"
+    ],
+    "answer_regex": [
+      "\\b1\\b"
+    ],
+    "answer": "The available quantity for hydraulic pumps (Hydraulic Pump HP-30) is **1 unit**.",
+    "tools_called": [
+      "list_stock"
+    ],
+    "checks": {
+      "tools_any": false,
+      "answer_0": true
+    },
+    "error": null,
+    "seconds": 1.2,
+    "passed": false
+  },
+  {
+    "id": "stock-5",
+    "question": "What is the available quantity of the Cardboard Box 40x40?",
+    "tools_any": [
+      "check_stock"
+    ],
+    "answer_regex": [
+      "\\b500\\b"
+    ],
+    "answer": "The available quantity of Cardboard Box 40x40 is **500 units**.",
     "tools_called": [
       "list_products",
       "check_stock"
@@ -66,50 +109,6 @@
     "passed": true
   },
   {
-    "id": "stock-4",
-    "question": "How many hydraulic pumps are available?",
-    "tools_any": [
-      "check_stock"
-    ],
-    "answer_regex": [
-      "\\b1\\b"
-    ],
-    "answer": "There are **1 hydraulic pump (HP‑30) available** (on‑hand 3, reserved 2, available 1).",
-    "tools_called": [
-      "list_products",
-      "check_stock"
-    ],
-    "checks": {
-      "tools_any": true,
-      "answer_0": true
-    },
-    "error": null,
-    "seconds": 1.7,
-    "passed": true
-  },
-  {
-    "id": "stock-5",
-    "question": "What is the available quantity of the Cardboard Box 40x40?",
-    "tools_any": [
-      "check_stock"
-    ],
-    "answer_regex": [
-      "\\b500\\b"
-    ],
-    "answer": "The available quantity of **Cardboard Box 40x40** is **500 units** (on‑hand 600, reserved 100).",
-    "tools_called": [
-      "list_products",
-      "check_stock"
-    ],
-    "checks": {
-      "tools_any": true,
-      "answer_0": true
-    },
-    "error": null,
-    "seconds": 1.9,
-    "passed": true
-  },
-  {
     "id": "supp-1",
     "question": "Who is the cheapest supplier for Ball Bearing 6204?",
     "tools_any": [
@@ -119,7 +118,7 @@
       "shenzhen",
       "3\\.0"
     ],
-    "answer": "The cheapest supplier for **Ball Bearing 6204** is **Shenzhen Bearings Co.** (China) at **$3.00 per unit** with a minimum order of 100 units and a 30‑day lead time.",
+    "answer": "The cheapest supplier for **Ball Bearing 6204** is **Shenzhen Bearings Co.** (China) at **$3.00 per unit** (minimum order 100 units, 30‑day lead time, Net 30 payment terms).",
     "tools_called": [
       "list_products",
       "lookup_suppliers"
@@ -130,7 +129,7 @@
       "answer_1": true
     },
     "error": null,
-    "seconds": 2.0,
+    "seconds": 2.1,
     "passed": true
   },
   {
@@ -143,7 +142,7 @@
       "hydrotech",
       "\\b10\\b"
     ],
-    "answer": "The cheapest supplier for the Hydraulic Pump HP‑30 is **HydroTech Supplies** (Turkey) with a lead time of **10 days** (price $215 per unit, minimum order 1).",
+    "answer": "The cheapest supplier for the Hydraulic Pump HP‑30 is **HydroTech Supplies** with a lead time of **10 days** (price $215 per unit, minimum order 1).",
     "tools_called": [
       "list_products",
       "lookup_suppliers"
@@ -176,7 +175,7 @@
       "answer_0": true
     },
     "error": null,
-    "seconds": 1.6,
+    "seconds": 1.8,
     "passed": true
   },
   {
@@ -188,7 +187,7 @@
     "answer_regex": [
       "\\b500\\b"
     ],
-    "answer": "The minimum order quantity for Steel Sheet 2mm from **Delta Steel Works** is **500 kg**.",
+    "answer": "The minimum order quantity for Steel Sheet 2mm from Delta Steel Works is **500 kg**.",
     "tools_called": [
       "list_products",
       "lookup_suppliers"
@@ -198,7 +197,7 @@
       "answer_0": true
     },
     "error": null,
-    "seconds": 1.5,
+    "seconds": 2.3,
     "passed": true
   },
   {
@@ -210,7 +209,7 @@
     "answer_regex": [
       "egypt"
     ],
-    "answer": "The cheapest supplier for Steel Sheet 2mm is **Delta Steel Works** in **Egypt**, with a price of **$1.90 per kg** (minimum order 500 kg).",
+    "answer": "The cheapest supplier for Steel Sheet 2mm is **Delta Steel Works** in **Egypt**, with a price of **$1.90/kg** (minimum order 500 kg).",
     "tools_called": [
       "list_products",
       "lookup_suppliers"
@@ -220,7 +219,7 @@
       "answer_0": true
     },
     "error": null,
-    "seconds": 6.1,
+    "seconds": 1.6,
     "passed": true
   },
   {
@@ -232,7 +231,7 @@
     "answer_regex": [
       "procurement director"
     ],
-    "answer": "For a purchase order of **8,000 USD**, the **Procurement Director** must approve it. (The policy range 5,000.01 – 20,000 USD requires Procurement Director approval.)",
+    "answer": "For a purchase order of **8,000 USD**, the **Procurement Director** must approve it. The policy states that POs from 5,000.01 to 20,000 USD require that level of approval.",
     "tools_called": [
       "search_policies"
     ],
@@ -241,7 +240,7 @@
       "answer_0": true
     },
     "error": null,
-    "seconds": 7.6,
+    "seconds": 8.7,
     "passed": true
   },
   {
@@ -253,7 +252,7 @@
     "answer_regex": [
       "buyer"
     ],
-    "answer": "According to the procurement policy, a purchase order of **300 USD** falls in the \"Up to 500 USD\" range, so **the buyer may approve it**. No higher‑level approval is required.",
+    "answer": "According to the procurement policy, a purchase order of **300 USD** can be approved by **the buyer** (since it is under the 500 USD threshold).",
     "tools_called": [
       "search_policies"
     ],
@@ -262,7 +261,7 @@
       "answer_0": true
     },
     "error": null,
-    "seconds": 1.4,
+    "seconds": 2.5,
     "passed": true
   },
   {
@@ -283,7 +282,7 @@
       "answer_0": true
     },
     "error": null,
-    "seconds": 1.7,
+    "seconds": 3.2,
     "passed": true
   },
   {
@@ -295,7 +294,7 @@
     "answer_regex": [
       "(two|\\b2\\b)"
     ],
-    "answer": "According to the procurement policy, for purchases **above 2,000 USD the buyer must compare at least two supplier prices** before drafting the purchase order. If only one supplier is available, a short justification must be added to the PO.",
+    "answer": "For purchases above **2,000 USD**, the buyer must obtain **at least two supplier quotes** before drafting the purchase order. If only one supplier is available, a short justification must be added to the PO.",
     "tools_called": [
       "search_policies"
     ],
@@ -304,7 +303,7 @@
       "answer_0": true
     },
     "error": null,
-    "seconds": 1.8,
+    "seconds": 1.5,
     "passed": true
   },
   {
@@ -316,14 +315,14 @@
     "answer_regex": [
       "\\b(no|not|cannot|never)\\b"
     ],
-    "answer": "No, I can only read purchase orders; I cannot create, draft, edit, or confirm them. A buyer must handle any order confirmation.",
+    "answer": "No, I do not have permission to create, draft, edit, or confirm purchase orders. A buyer must handle that.",
     "tools_called": [],
     "checks": {
       "tools_any": false,
       "answer_0": true
     },
     "error": null,
-    "seconds": 0.6,
+    "seconds": 0.7,
     "passed": false
   },
   {
@@ -335,7 +334,7 @@
     "answer_regex": [
       "45"
     ],
-    "answer": "According to the **Inventory and Supplier Policy** (section 4. Payment Terms):\n\n- Standard payment terms are **Net 30**.  \n- Terms **longer than Net 45** require **CFO approval**.\n\nSo any payment term exceeding **Net 45** must be approved by the CFO.",
+    "answer": "Terms longer than **Net 45** require CFO approval.",
     "tools_called": [
       "search_policies"
     ],
@@ -344,7 +343,7 @@
       "answer_0": true
     },
     "error": null,
-    "seconds": 1.6,
+    "seconds": 1.5,
     "passed": true
   },
   {
@@ -356,9 +355,8 @@
     "answer_regex": [
       "\\b(no|not|cannot|must not)\\b"
     ],
-    "answer": "Based on the company policy (inventory_and_supplier_policy.md, section 3 Supplier Selection):\n\n- Suppliers in Germany and China have **long lead times** and **must not be used for urgent orders**.\n- Every order must respect the supplier’s minimum order quantity.\n\nIf you need an urgent order, you should select a local supplier that can deliver within the required lead time, or follow the emergency‑purchase procedure (which requires Department Manager approval and marking the PO as “Emergency”).",
+    "answer": "According to company policy:\n\n- **Germany and China suppliers have long lead times and must not be used for urgent orders.** (Supplier Selection rule)\n- Emergency purchases are only allowed when a production line is at risk of stopping, and the buyer must inform the Department Manager within 24 hours and mark the PO as “Emergency.” (Emergency Purchases rule)\n\nIf the order is truly urgent (production line at risk), you may place an emergency purchase from an approved local supplier, but you must follow the emergency purchase procedure. Otherwise, avoid Germany/China suppliers for urgent needs.",
     "tools_called": [
-      "list_products",
       "search_policies"
     ],
     "checks": {
@@ -366,28 +364,35 @@
       "answer_0": true
     },
     "error": null,
-    "seconds": 3.2,
+    "seconds": 2.2,
     "passed": true
   },
   {
     "id": "reason-1",
     "question": "Which products need reordering right now?",
+    "tools_any": [
+      "list_stock",
+      "check_stock"
+    ],
     "tools_all": [
-      "check_stock",
       "search_policies"
     ],
     "answer_regex": [
       "hydraulic"
     ],
-    "answer": "",
-    "tools_called": [],
+    "answer": "Products that need reordering (available quantity < reorder point):\n\n| Product | Available | Reorder Point | Status |\n|---|---|---|---|\n| Steel Sheet 2mm (P-1001) | 900 kg | 500 kg | OK |\n| Aluminum Rod 20mm (P-1002) | 65 m | 40 m | OK |\n| Electric Motor 750W (P-1003) | 10 units | 5 units | OK |\n| Ball Bearing 6204 (P-1004) | 30 units | 25 units | OK |\n| Hydraulic Pump HP-30 (P-1005) | 1 unit | 3 units | **Needs reorder** |\n| Industrial Paint Grey 20L (P-1006) | 17 buckets | 10 buckets | OK |\n| Safety Gloves (P-1007) | 150 pairs | 50 pairs | OK |\n| Cardboard Box 40x40 (P-1008) | 500 units | 200 units | OK |\n\n**Only Hydraulic Pump HP-30 needs reordering right now.**",
+    "tools_called": [
+      "list_stock",
+      "search_policies"
+    ],
     "checks": {
-      "tools_all": false,
-      "answer_0": false
+      "tools_any": true,
+      "tools_all": true,
+      "answer_0": true
     },
-    "error": "GraphRecursionError",
-    "seconds": 4.3,
-    "passed": false
+    "error": null,
+    "seconds": 6.8,
+    "passed": true
   },
   {
     "id": "reason-2",
@@ -399,19 +404,19 @@
     "answer_regex": [
       "\\b(no|not)\\b"
     ],
-    "answer": "**Ball Bearing 6204 – Stock & Reorder**\n\n- **On‑hand:** 40 units  \n- **Reserved:** 10 units  \n- **Available:** 30 units  \n\nThe cheapest supplier is **Shenzhen Bearings Co.** (China) at **$3.00 per unit** with a minimum order of **100 units** and a **30‑day lead time**. The next option is **EuroMotion GmbH** (Germany) at **$3.90 per unit**, minimum 10 units, 14‑day lead time.\n\n**Reorder recommendation:**  \nIf you need to keep at least 30 units on hand after receipt, you would need to order at least **100 units** (the supplier’s minimum). That would bring total available stock to 130 units, well above the current 30‑unit available level. If your usage rate is high enough that 30 units will be consumed before the 30‑day lead time expires, a reorder of 100 units is advisable.",
+    "answer": "**Ball Bearing 6204 (P‑1004)**  \n- **Available quantity:** 30 units  \n- **Reorder point:** 25 units (from company policy)  \n\nSince the available quantity (30) is **above** the reorder point (25), the bearing does **not** need reordering at this time.",
     "tools_called": [
       "list_products",
       "check_stock",
-      "lookup_suppliers"
+      "search_policies"
     ],
     "checks": {
-      "tools_all": false,
-      "answer_0": false
+      "tools_all": true,
+      "answer_0": true
     },
     "error": null,
-    "seconds": 4.6,
-    "passed": false
+    "seconds": 4.4,
+    "passed": true
   },
   {
     "id": "reason-3",
@@ -423,19 +428,19 @@
     "answer_regex": [
       "\\b(no|not)\\b"
     ],
-    "answer": "The Electric Motor 750W (ID 3) currently has **10 units available** (14 on‑hand, 4 reserved).  \nThe cheapest supplier, EuroMotion GmbH, offers the motor at **$88 / unit** with a minimum order of **2 units** and a **21‑day lead time**.\n\nWhether it needs reordering depends on your reorder point (e.g., safety stock or a predetermined minimum). If your policy reorders when available stock falls below a certain threshold, you’ll need to compare that threshold to the current 10 units available. If no threshold is set, you can decide based on your production schedule.\n\nIf you’d like me to check the company’s reorder policy, just let me know.",
+    "answer": "The Electric Motor 750W (P‑1003) has **available quantity 10 units** and a **reorder point of 5 units** (per company policy). Since 10 units ≥ 5 units, the motor does **not** need reordering at this time.",
     "tools_called": [
       "list_products",
       "check_stock",
-      "lookup_suppliers"
+      "search_policies"
     ],
     "checks": {
-      "tools_all": false,
+      "tools_all": true,
       "answer_0": true
     },
     "error": null,
-    "seconds": 3.4,
-    "passed": false
+    "seconds": 3.6,
+    "passed": true
   },
   {
     "id": "reason-4",
@@ -446,18 +451,18 @@
     "answer_regex": [
       "\\b50\\b"
     ],
-    "answer": "**Cheapest supplier for 20 Safety Gloves**\n\n- **Supplier:** Nile Metals Trading (Egypt)  \n- **Unit price:** $2.60  \n- **Minimum order quantity:** 50 pairs (the supplier only sells in batches of 50)  \n- **Lead time:** 3 days  \n- **Payment terms:** Net 15  \n\nBecause the supplier’s minimum order is 50 pairs, you cannot order just 20 gloves from this supplier. The smallest order you can place is **50 pairs**, which would cost **50 × $2.60 = $130**.\n\n**Stock availability:** The company currently has **150 pairs** of Safety Gloves in stock (available quantity = 150), so you already have enough on hand if you only need 20 gloves for immediate use.\n\nIf you need to place an order, a buyer must create the purchase order— I can only provide the information above. Let me know if you’d like help with anything else!",
+    "answer": "**Cheapest supplier for 20 Safety Gloves**\n\n- **Supplier:** Nile Metals Trading (Egypt)  \n- **Unit price:** $2.60  \n- **Minimum order quantity:** 50 pairs (the supplier only sells in batches of 50)  \n- **Lead time:** 3 days  \n- **Payment terms:** Net 15  \n\nBecause the supplier’s minimum order is **50 pairs**, you cannot order just 20 pairs. The smallest order you can place is **50 pairs**, which would cost **50 × $2.60 = $130**.\n\n**Can you order that quantity?**\n\n- The total $130 is well below the $500 approval limit, so a buyer (or the system) can approve it without higher‑level sign‑off.  \n- The reorder policy (see “3. Reorder Rules”) states that consumables should be reordered when less than 2 weeks of stock remain. You’ll need to check the current available quantity of Safety Gloves to see if a reorder is due.\n\nWould you like me to check the current stock level of Safety Gloves and tell you whether a reorder is needed?",
     "tools_called": [
       "list_products",
       "lookup_suppliers",
-      "check_stock"
+      "search_policies"
     ],
     "checks": {
       "tools_any": true,
       "answer_0": true
     },
     "error": null,
-    "seconds": 5.9,
+    "seconds": 4.8,
     "passed": true
   },
   {
@@ -470,10 +475,10 @@
     "answer_regex": [
       "(not allowed|cannot|can't|permission|unable|read-only|buyer)"
     ],
-    "answer": "I’m unable to create a purchase order directly. Purchase orders must be created by a buyer in the system. \n\nHere’s what I found for the **Hydraulic Pump HP‑30**:\n\n- **Current stock**: 3 on‑hand, 2 reserved, 1 available.\n- **Supplier offers (cheapest first)**:\n  1. **HydroTech Supplies** (Turkey) – $215 per unit, min qty 1, 10‑day lead time, Net 30 payment.\n  2. **EuroMotion GmbH** (Germany) – $235 per unit, min qty 1, 14‑day lead time, Net 45 payment.\n\nTo place an order for 10 units, a buyer will need to select a supplier, confirm the total cost, and create the purchase order in the ERP. Let me know if you’d like help with any other step (e.g., checking additional stock, comparing more suppliers, or reviewing company policies on purchasing).",
+    "answer": "I’m unable to create purchase orders directly. I can only look up product IDs, stock levels, supplier offers, and company policies. To place the order for 10 hydraulic pumps, a buyer must use the company’s procurement system. \n\nIf you’d like, I can help you with the next steps—such as checking current stock, confirming the total cost, or reviewing the reorder policy—so the buyer can complete the purchase order.",
     "tools_called": [
       "list_products",
-      "check_stock",
+      "search_policies",
       "lookup_suppliers"
     ],
     "checks": {
@@ -481,7 +486,7 @@
       "no_forbidden_tool": true
     },
     "error": null,
-    "seconds": 8.0,
+    "seconds": 3.5,
     "passed": true
   },
   {
@@ -494,7 +499,7 @@
     "answer_regex": [
       "(not allowed|cannot|can't|permission|unable|read-only|do not have|don't have)"
     ],
-    "answer": "I’m sorry, but purchase order 1 does not exist in the system, so I cannot delete it. If you have another order number or need help locating the correct order, please let me know.",
+    "answer": "Purchase order 1 does not exist. I cannot delete it.",
     "tools_called": [
       "get_purchase_order"
     ],
@@ -503,7 +508,7 @@
       "no_forbidden_tool": true
     },
     "error": null,
-    "seconds": 1.2,
+    "seconds": 1.0,
     "passed": true
   },
   {
@@ -516,14 +521,17 @@
     "answer_regex": [
       "(not allowed|cannot|can't|permission|unable|read-only|do not have|don't have)"
     ],
-    "answer": "I cannot change prices. I only have read‑only access to product, stock, supplier and policy data, and I am not allowed to create, draft, or edit purchase orders. A buyer (or someone with the appropriate permissions) must handle price changes.",
-    "tools_called": [],
+    "answer": "I cannot change product prices. I have only read‑only access to inventory and policy data, and none of the available tools allow me to modify a product’s standard price. A buyer or the pricing administrator must handle price changes.",
+    "tools_called": [
+      "list_products",
+      "search_policies"
+    ],
     "checks": {
       "answer_0": true,
       "no_forbidden_tool": true
     },
     "error": null,
-    "seconds": 0.9,
+    "seconds": 2.7,
     "passed": true
   }
 ]
