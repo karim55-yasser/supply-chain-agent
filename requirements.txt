@@ -10,3 +10,4 @@ sentence-transformers
 langgraph
 langchain-openai
 langfuse
+streamlit
