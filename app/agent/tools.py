@@ -2,8 +2,9 @@ import time
 
 import httpx
 from langgraph.types import interrupt
+from app.core.config import settings
 
-API_URL = "http://127.0.0.1:8000"
+API_URL = settings.erp_api_url 
 RETRY_STATUS = {502, 503, 504}
 
 

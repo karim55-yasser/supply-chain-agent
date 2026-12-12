@@ -3,6 +3,7 @@ from pathlib import Path
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
 from sentence_transformers import SentenceTransformer
+from app.core.config import settings
 
 from app.rag.chunking import load_chunks
 
@@ -10,8 +11,11 @@ STORAGE_DIR = Path(__file__).resolve().parents[2] / "qdrant_storage"
 COLLECTION = "policies"
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
-client = QdrantClient(path=str(STORAGE_DIR))
-
+client = (
+    QdrantClient(url=settings.qdrant_url)
+    if settings.qdrant_url
+    else QdrantClient(path=str(STORAGE_DIR))
+)
 
 def build_index():
     chunks = load_chunks()

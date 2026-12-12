@@ -1,7 +1,8 @@
+import os
 import httpx
 import streamlit as st
 
-AGENT_API = "http://127.0.0.1:8001"
+AGENT_API = os.getenv("AGENT_API_URL", "http://127.0.0.1:8001")
 APPROVER_ROLES = ["buyer", "department_manager", "procurement_director", "cfo"]
 
 st.set_page_config(page_title="Supply Chain Assistant", page_icon="📦")
